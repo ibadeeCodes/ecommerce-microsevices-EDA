@@ -33,19 +33,38 @@ export class OrdersController {
 
   @EventPattern('payment_success')
   async handlePaymentSuccess(@Payload() data: any) {
-    this.logger.log(`Received Kafka event: payment_success`, 'OrdersController');
-    await this.ordersService.handlePaymentSuccess(data);
+    try {
+      this.logger.log(`Received Kafka event: payment_success`, 'OrdersController');
+      await this.ordersService.handlePaymentSuccess(data);
+    } catch (err) {
+      console.error('Error processing event', err);
+    }
+
   }
 
   @EventPattern('payment_failed')
   async handlePaymentFailed(@Payload() data: any) {
-    this.logger.log(`Received Kafka event: payment_failed`, 'OrdersController');
-    await this.ordersService.handlePaymentFailed(data);
+    try {
+      this.logger.log(`Received Kafka event: payment_failed`, 'OrdersController');
+      await this.ordersService.handlePaymentFailed(data);
+    } catch (err) {
+      console.error('Error processing event', err);
+    }
   }
 
   @EventPattern('inventory_failed')
   async handleInventoryFailed(@Payload() data: any) {
-    this.logger.log(`Received Kafka event: inventory_failed`, 'OrdersController');
-    await this.ordersService.handleInventoryFailed(data);
+    try {
+      this.logger.log(`Received Kafka event: inventory_failed`, 'OrdersController');
+      await this.ordersService.handleInventoryFailed(data);
+    } catch (err) {
+      console.error('Error processing event', err);
+    }
+  }
+
+  @EventPattern('inventory_reserved')
+  async handleInventoryReserved() {
+    this.logger.log(`Received Kafka event: inventory_reserved`, 'OrdersController');
+    console.log('inventory reserved');
   }
 }

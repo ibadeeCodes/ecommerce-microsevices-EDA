@@ -12,7 +12,7 @@ async function bootstrap() {
     transport: Transport.KAFKA,
     options: {
       client: {
-        brokers: ['localhost:9092'],
+        brokers: [process.env.KAFKA_BROKER || 'kafka:29092'],
       },
       consumer: {
         groupId: 'payment-consumer',
@@ -21,8 +21,8 @@ async function bootstrap() {
   });
 
   await app.startAllMicroservices();
-  await app.listen(process.env.PORT ?? 3002);
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
 
-  Logger.log(`Payment Service Running on port ${process.env.PORT ?? 3002}`, 'Bootstrap');
+  Logger.log(`Payment Service Running on port ${process.env.PORT ?? 3000}`, 'Bootstrap');
 }
 bootstrap();

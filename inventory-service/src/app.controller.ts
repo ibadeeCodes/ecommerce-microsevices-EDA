@@ -21,19 +21,31 @@ export class AppController {
 
   @EventPattern('payment_success')
   async handlePaymentSuccess(@Payload() data: PaymentSuccessDto) {
-    this.logger.log(`Received payment_success event: ${JSON.stringify(data)}`);
-    await this.inventoryService.handlePaymentSuccess(data);
+    try {
+      this.logger.log(`Received payment_success event: ${JSON.stringify(data)}`);
+      await this.inventoryService.handlePaymentSuccess(data);
+    } catch (err) {
+      console.error('Error processing event', err);
+    }
   }
 
   @EventPattern('order_cancelled')
   async handleOrderCancelled(@Payload() data: any) {
-    this.logger.log(`Received order_cancelled event: ${JSON.stringify(data)}`);
-    await this.inventoryService.handleOrderCancelled(data);
+    try {
+      this.logger.log(`Received order_cancelled event: ${JSON.stringify(data)}`);
+      await this.inventoryService.handleOrderCancelled(data);
+    } catch (err) {
+      console.error('Error processing event', err);
+    }
   }
 
   @EventPattern('inventory_release')
   async handleInventoryRelease(@Payload() data: any) {
-    this.logger.log(`Received inventory_release event: ${JSON.stringify(data)}`);
-    await this.inventoryService.handleInventoryRelease(data);
+    try {
+      this.logger.log(`Received inventory_release event: ${JSON.stringify(data)}`);
+      await this.inventoryService.handleInventoryRelease(data);
+    } catch (err) {
+      console.error('Error processing event', err);
+    }
   }
 }

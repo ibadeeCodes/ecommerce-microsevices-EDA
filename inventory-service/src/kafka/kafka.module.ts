@@ -10,11 +10,14 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
         options: {
           client: {
             clientId: 'inventory',
-            brokers: ['localhost:9092'],
+            brokers: [process.env.KAFKA_BROKER || 'kafka:29092'],
           },
           consumer: {
             groupId: 'inventory-consumer',
           },
+          retry: {
+            retries: 10,
+          }
         },
       },
     ]),

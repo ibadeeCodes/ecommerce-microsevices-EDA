@@ -11,7 +11,7 @@ async function bootstrap() {
     transport: Transport.KAFKA,
     options: {
       client: {
-        brokers: ['localhost:9092'],
+        brokers: [process.env.KAFKA_BROKER || 'kafka:29092'],
       },
       consumer: {
         groupId: 'inventory-consumer',
@@ -20,7 +20,7 @@ async function bootstrap() {
   });
 
   await app.startAllMicroservices();
-  await app.listen(process.env.PORT ?? 3001);
-  Logger.log(`Inventory Service Running on port ${process.env.PORT ?? 3001}`, 'Bootstrap');
+  await app.listen(process.env.PORT ?? 3000, '0.0.0.0');
+  Logger.log(`Inventory Service Running on port ${process.env.PORT ?? 3000}`, 'Bootstrap');
 }
 bootstrap();

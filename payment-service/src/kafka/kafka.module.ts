@@ -10,15 +10,18 @@ import { ClientsModule, Transport } from '@nestjs/microservices';
         options: {
           client: {
             clientId: 'payment',
-            brokers: ['localhost:9092'],
+            brokers: [process.env.KAFKA_BROKER || 'kafka:29092'],
           },
           consumer: {
             groupId: 'payment-consumer',
           },
+          retry: {
+            retries: 10
+          }
         },
       },
     ]),
   ],
   exports: [ClientsModule],
 })
-export class KafkaModule {}
+export class KafkaModule { }

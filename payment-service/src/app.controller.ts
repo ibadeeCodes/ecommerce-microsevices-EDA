@@ -18,16 +18,28 @@ export class AppController implements OnModuleInit {
 
   @EventPattern('order_created')
   async handleOrderCreated(@Payload() data: any) {
-    await this.appService.processOrderCreated(data);
+    try {
+      await this.appService.processOrderCreated(data);
+    } catch (err) {
+      console.error('Error processing event', err);
+    }
   }
 
   @EventPattern('refund_payment')
   async handleRefundPayment(@Payload() data: any) {
-    await this.appService.processRefundPayment(data);
+    try {
+      await this.appService.processRefundPayment(data);
+    } catch (err) {
+      console.error('Error processing event', err);
+    }
   }
 
   @EventPattern('order_cancelled')
   async handleOrderCancelled(@Payload() data: any) {
-    await this.appService.processOrderCancelled(data);
+    try {
+      await this.appService.processOrderCancelled(data);
+    } catch (err) {
+      console.error('Error processing event', err);
+    }
   }
 }
